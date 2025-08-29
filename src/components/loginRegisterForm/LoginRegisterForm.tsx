@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import s from './LoginRegisterForm.module.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faLock, faUser } from '@fortawesome/free-solid-svg-icons';
+import ValidatedInput from '../ValidatedInput/ValidatedInput';
+import { useFormValidation, ValidationRules } from '../../hooks/useFormValidation';
 
 export interface AuthDataType {
   firstName: string;
@@ -22,7 +24,7 @@ interface LoginRegisterFormProps {
   submitHandler: (arg: AuthDataType) => void;
 }
 const LoginRegisterForm: React.FC<LoginRegisterFormProps> = ({ content, submitHandler }) => {
-  const [authData, setAuthData] = React.useState<AuthDataType>({
+  const [authData, setAuthData] = useState<AuthDataType>({
     firstName: '',
     lastName: '',
     username: '',
@@ -30,6 +32,63 @@ const LoginRegisterForm: React.FC<LoginRegisterFormProps> = ({ content, submitHa
     password: '',
     passwordConfirmation: '',
   });
+
+  // Regole di validazione
+  const validationRules: ValidationRules = {
+    email: {
+      required: true,
+      pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    },
+    password: {
+      required: true,
+      minLength: 6,
+    },
+    ...(content.type === 'register' && {
+      firstName: {
+        required: true,
+        minLength: 2,
+      },
+      lastName: {
+        required: true,
+        minLength: 2,
+      },
+      username: {
+        required: true,
+        minLength: 3,
+        pattern: /^[a-zA-Z0-9_]+$/,
+      },
+      passwordConfirmation: {
+        required: true,
+        custom: (value: string) => {
+          if (value !== authData.password) {
+            return 'Passwords do not match';
+          }
+          return null;
+        },
+      },
+    }),
+  };
+
+  const { errors, validateField, validateForm } = useFormValidation(validationRules);
+
+  // Validazione in tempo reale
+  useEffect(() => {
+    if (authData.email) {
+      validateField('email', authData.email);
+    }
+  }, [authData.email, validateField]);
+
+  useEffect(() => {
+    if (authData.password) {
+      validateField('password', authData.password);
+    }
+  }, [authData.password, validateField]);
+
+  useEffect(() => {
+    if (content.type === 'register' && authData.passwordConfirmation) {
+      validateField('passwordConfirmation', authData.passwordConfirmation);
+    }
+  }, [authData.passwordConfirmation, authData.password, validateField, content.type]);
 
   return (
     <div className={s.root}>
@@ -43,81 +102,82 @@ const LoginRegisterForm: React.FC<LoginRegisterFormProps> = ({ content, submitHa
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (content.type === 'login') {
-                  submitHandler(authData);
-                } else {
+                const formData = {
+                  firstName: authData.firstName,
+                  lastName: authData.lastName,
+                  username: authData.username,
+                  email: authData.email,
+                  password: authData.password,
+                  passwordConfirmation: authData.passwordConfirmation || '',
+                };
+                const isValid = validateForm(formData);
+                if (isValid) {
                   submitHandler(authData);
                 }
               }}>
               {content.type === 'register' && (
                 <>
                   <div className={s.fullName}>
-                    <div className={s.input}>
-                      <FontAwesomeIcon icon={faUser} />
-                      <input
-                        type="text"
-                        placeholder="First Name"
-                        onChange={(e) => {
-                          setAuthData({ ...authData, firstName: e.target.value });
-                        }}
-                      />
-                    </div>
-                    <div className={s.input}>
-                      <FontAwesomeIcon icon={faUser} />
-                      <input
-                        type="text"
-                        placeholder="Last Name"
-                        onChange={(e) => {
-                          setAuthData({ ...authData, lastName: e.target.value });
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className={s.input}>
-                    <FontAwesomeIcon icon={faUser} />
-                    <input
+                    <ValidatedInput
                       type="text"
-                      placeholder="Username"
-                      onChange={(e) => {
-                        setAuthData({ ...authData, username: e.target.value });
-                      }}
+                      placeholder="First Name"
+                      icon={faUser}
+                      value={authData.firstName}
+                      onChange={(value) => setAuthData({ ...authData, firstName: value })}
+                      error={errors.firstName}
+                    />
+                    <ValidatedInput
+                      type="text"
+                      placeholder="Last Name"
+                      icon={faUser}
+                      value={authData.lastName}
+                      onChange={(value) => setAuthData({ ...authData, lastName: value })}
+                      error={errors.lastName}
                     />
                   </div>
+                  <ValidatedInput
+                    type="text"
+                    placeholder="Username"
+                    icon={faUser}
+                    value={authData.username}
+                    onChange={(value) => setAuthData({ ...authData, username: value })}
+                    error={errors.username}
+                  />
                 </>
               )}
-              <div className={s.input}>
-                <FontAwesomeIcon icon={faEnvelope} />
-                <input
-                  type="text"
-                  placeholder={content.type === 'login' ? 'Your email' : 'Email'}
-                  onChange={(e) => {
-                    setAuthData({ ...authData, email: e.target.value });
-                  }}
-                />
-              </div>
-              <div className={s.input}>
-                <FontAwesomeIcon icon={faLock} />
-                <input
-                  type="password"
-                  placeholder={content.type === 'login' ? 'Your password' : 'Password'}
-                  onChange={(e) => {
-                    setAuthData({ ...authData, password: e.target.value });
-                  }}
-                />
-              </div>
+              <ValidatedInput
+                type="email"
+                placeholder={content.type === 'login' ? 'Your email' : 'Email'}
+                icon={faEnvelope}
+                value={authData.email}
+                onChange={(value) => setAuthData({ ...authData, email: value })}
+                error={errors.email}
+              />
+              <ValidatedInput
+                type="password"
+                placeholder={content.type === 'login' ? 'Your password' : 'Password'}
+                icon={faLock}
+                value={authData.password}
+                onChange={(value) => setAuthData({ ...authData, password: value })}
+                error={errors.password}
+              />
               {content.type === 'register' && (
-                <div className={s.input}>
-                  <FontAwesomeIcon icon={faLock} />
-                  <input
-                    type="password"
-                    placeholder="Password Confirmation"
-                    onChange={(e) => {
-                      setAuthData({ ...authData, passwordConfirmation: e.target.value });
-                    }}
-                  />
-                </div>
+                <ValidatedInput
+                  type="password"
+                  placeholder="Password Confirmation"
+                  icon={faLock}
+                  value={authData.passwordConfirmation}
+                  onChange={(value) => setAuthData({ ...authData, passwordConfirmation: value })}
+                                        error={errors.passwordConfirmation || undefined}
+                />
               )}
-              <button type="submit">{content.btnText}</button>
+              <button 
+                type="submit"
+                disabled={Object.values(errors).some(error => error !== null)}
+                className={Object.values(errors).some(error => error !== null) ? s.disabledButton : ''}
+              >
+                {content.btnText}
+              </button>
             </form>
           </div>
         </div>
