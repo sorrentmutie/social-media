@@ -89,7 +89,7 @@ const SignIn: React.FC = () => {
       return;
     }
 
-    // Esempo di modifica
+    // Esempio di modifica
     // Stato per disabilitare il bottone durante il submit
     if (!(handleLogin as any).isSubmitting) (handleLogin as any).isSubmitting = { current: false };
     const isSubmitting = (handleLogin as any).isSubmitting;
@@ -97,6 +97,7 @@ const SignIn: React.FC = () => {
     if (isSubmitting.current) return; // Evita submit multipli
     isSubmitting.current = true;
     setIsLoading(true);
+    const a = 5;
 
     // Disabilita il bottone
     const btn = document.querySelector('button[type="submit"]') as HTMLButtonElement | null;
