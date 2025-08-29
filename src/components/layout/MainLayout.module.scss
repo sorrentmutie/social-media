@@ -2,8 +2,9 @@
   display: flex;
   padding: 30px;
   min-height: calc(100vh - 100px);
-  background-color: #f9fafc;
+  background-color: var(--bg-secondary);
   gap: 50px;
+  transition: background-color 0.3s ease;
 
   @media (max-width: 910px) {
     padding-bottom: 200px;

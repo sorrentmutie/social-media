@@ -15,24 +15,25 @@
       margin-top: 20px;
       h4 {
         font-weight: 400;
-        color: rgb(145, 164, 191);
+        color: var(--text-secondary);
       }
       span {
         border-radius: 15px;
         padding: 3px 15px;
         color: white;
-        background-color: rgb(145, 164, 191);
+        background-color: var(--accent-color);
       }
     }
     .friends {
       display: flex;
       flex-direction: column;
       margin-top: 20px;
-      background-color: #fff;
+      background-color: var(--card-bg);
       border-radius: 15px;
       padding: 20px;
       gap: 20px;
-      box-shadow: 5px 5px 9px -9px rgba(0, 0, 0, 0.19);
+      box-shadow: 5px 5px 9px -9px var(--shadow);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
   }
 }

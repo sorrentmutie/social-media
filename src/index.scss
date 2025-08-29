@@ -1,8 +1,52 @@
+:root {
+  /* Light theme colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --border-color: rgba(128, 128, 128, 0.15);
+  --shadow: rgba(0, 0, 0, 0.1);
+  --accent-color: #1877f2;
+  --accent-hover: #166fe5;
+  --logo-color: #23446e;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --input-border: #dee2e6;
+  --hover-bg: #f8f9fa;
+}
+
+[data-theme="dark"] {
+  /* Dark theme colors */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #404040;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #808080;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --accent-color: #1877f2;
+  --accent-hover: #166fe5;
+  --logo-color: #ffffff;
+  --card-bg: #2d2d2d;
+  --input-bg: #404040;
+  --input-border: #555555;
+  --hover-bg: #404040;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: 'Rubik', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .swal-overlay--show-modal .swal-modal {

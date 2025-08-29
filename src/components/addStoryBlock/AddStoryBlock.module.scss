@@ -44,13 +44,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #fff;
+        background-color: var(--card-bg);
         width: fit-content;
         margin-bottom: 10px;
         padding: 6px;
         border-radius: 10px;
+        transition: background-color 0.3s ease;
         svg {
-          color: #1877f2;
+          color: var(--accent-color);
           width: 20px;
           height: 20px;
         }

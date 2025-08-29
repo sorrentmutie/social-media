@@ -9,6 +9,7 @@ import SignIn from './pages/signIn/SignIn';
 import SignUp from './pages/signUp/SignUp';
 import { checkAuthUser } from './utils/checkAuthUser';
 import PrivateRoutes from './utils/PrivateRoutes';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 const App: React.FC = () => {
   const { isAuth } = useAuth();
@@ -18,17 +19,19 @@ const App: React.FC = () => {
   }, [isAuth]);
 
   return (
-    <Routes>
-      <Route path="/" element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/users/:id" element={<Profile />} />
-        <Route path="/" element={<PrivateRoutes />}>
-          <Route path="/messenger" element={<Messenger />} />
+    <ThemeProvider>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/users/:id" element={<Profile />} />
+          <Route path="/" element={<PrivateRoutes />}>
+            <Route path="/messenger" element={<Messenger />} />
+          </Route>
+          <Route path="/login" element={<SignIn />} />
+          <Route path="/register" element={<SignUp />} />
         </Route>
-        <Route path="/login" element={<SignIn />} />
-        <Route path="/register" element={<SignUp />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </ThemeProvider>
   );
 };
 

@@ -3,14 +3,16 @@
 
   .search {
     display: flex;
-    background-color: #f4f5f8;
+    background-color: var(--input-bg);
     padding: 15px;
     border-radius: 10px;
     padding-right: 30px;
     gap: 10px;
+    border: 1px solid var(--input-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 
     svg {
-      color: #bfc7d2;
+      color: var(--text-muted);
       width: 15px;
       height: 15px;
       cursor: pointer;
@@ -20,22 +22,25 @@
       background-color: inherit;
       outline: none;
       border: none;
+      color: var(--text-primary);
 
       &::placeholder {
-        color: #bfc7d2;
+        color: var(--text-muted);
       }
     }
   }
   .results {
     z-index: 4444;
     position: absolute;
-    background-color: #fff;
+    background-color: var(--card-bg);
     width: 100%;
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
-    -webkit-box-shadow: 0px 4px 8px 0px rgba(34, 60, 80, 0.2);
-    -moz-box-shadow: 0px 4px 8px 0px rgba(34, 60, 80, 0.2);
-    box-shadow: 0px 4px 8px 0px rgba(34, 60, 80, 0.2);
+    border: 1px solid var(--border-color);
+    -webkit-box-shadow: 0px 4px 8px 0px var(--shadow);
+    -moz-box-shadow: 0px 4px 8px 0px var(--shadow);
+    box-shadow: 0px 4px 8px 0px var(--shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 
     ul {
       display: flex;
@@ -60,12 +65,12 @@
     .info {
       word-break: break-all;
       h4 {
-        color: #1d3a5f;
+        color: var(--text-primary);
         cursor: pointer;
       }
       span {
         font-weight: 400;
-        color: rgb(145, 164, 191);
+        color: var(--text-secondary);
       }
     }
   }

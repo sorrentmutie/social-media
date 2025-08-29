@@ -13,27 +13,35 @@
     align-items: center;
     width: 100%;
     padding: 10px;
-    border: 1px solid #1d3a5f20;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
     border-radius: 5px;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 
     &:hover {
-      border: 1px solid #1d3a5f57;
+      border: 1px solid var(--accent-color);
     }
     input {
       outline: none;
       border: none;
       width: 95%;
+      background-color: inherit;
+      color: var(--text-primary);
       &::placeholder {
-        color: rgb(145, 164, 191);
+        color: var(--text-muted);
       }
     }
     svg {
-      color: #1d3a5f;
+      color: var(--accent-color);
       width: 20px;
       height: 20px;
       width: 5%;
       cursor: pointer;
+      transition: color 0.3s ease;
+      
+      &:hover {
+        color: var(--accent-hover);
+      }
     }
   }
 }
